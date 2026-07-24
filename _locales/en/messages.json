@@ -1,0 +1,22 @@
+{
+  "extensionName": {
+    "message": "YT Scrolling Killer",
+    "description": "Extension name shown in the browser"
+  },
+  "extensionDescription": {
+    "message": "Watch one YouTube Short at a time. Scrolling is blocked and sends you back to the YouTube homepage.",
+    "description": "Extension description in the store / management page"
+  },
+  "overlayTitle": {
+    "message": "Scrolling blocked",
+    "description": "Title shown on the block overlay"
+  },
+  "overlayBody": {
+    "message": "YT Scrolling Killer lets you watch a single Short. Scrolling to the next one is not allowed.",
+    "description": "Body text on the block overlay"
+  },
+  "overlayButton": {
+    "message": "Go to YouTube home",
+    "description": "CTA button that navigates to the YouTube homepage"
+  }
+}

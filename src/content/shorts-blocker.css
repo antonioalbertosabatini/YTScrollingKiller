@@ -1,0 +1,110 @@
+/* YT Scrolling Killer — content styles */
+
+/* Hide Shorts shelves / rails across YouTube (home, search, channel, watch). */
+.ysk-hide-shorts-shelf,
+ytd-rich-shelf-renderer[is-shorts],
+ytd-reel-shelf-renderer,
+ytm-reel-shelf-renderer,
+ytd-rich-section-renderer:has(> #content ytd-rich-shelf-renderer[is-shorts]),
+ytd-item-section-renderer:has(ytd-reel-shelf-renderer),
+grid-shelf-view-model:has(a[href*="/shorts/"]) {
+  display: none !important;
+}
+
+/* Freeze vertical scrolling on the Shorts player page. */
+html.ysk-active,
+html.ysk-active body {
+  overscroll-behavior: none;
+}
+
+html.ysk-active ytd-shorts,
+html.ysk-active #shorts-container,
+html.ysk-active #shorts-inner-container,
+html.ysk-active ytd-reel-video-renderer,
+html.ysk-active shorts-page,
+html.ysk-active .reel-video-in-sequence-renderer {
+  overscroll-behavior: none;
+}
+
+html.ysk-active ytd-shorts #shorts-container,
+html.ysk-active #shorts-inner-container {
+  overflow: hidden !important;
+  touch-action: pan-x pinch-zoom;
+}
+
+/* Hide next/previous navigation buttons in the Shorts UI. */
+html.ysk-active #navigation-button-up,
+html.ysk-active #navigation-button-down,
+html.ysk-active ytd-shorts #navigation-button-up,
+html.ysk-active ytd-shorts #navigation-button-down {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Full-screen block overlay */
+#ysk-block-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: rgba(8, 8, 10, 0.92);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #f1f1f1;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#ysk-block-overlay.ysk-visible {
+  display: flex;
+}
+
+html.ysk-overlay-open,
+html.ysk-overlay-open body {
+  overflow: hidden !important;
+}
+
+.ysk-overlay-card {
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.ysk-overlay-title {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.ysk-overlay-body {
+  margin: 0 0 28px;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #cfcfcf;
+}
+
+.ysk-overlay-btn {
+  appearance: none;
+  border: none;
+  border-radius: 20px;
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #0f0f0f;
+  background: #fff;
+}
+
+.ysk-overlay-btn:hover {
+  background: #e5e5e5;
+}
+
+.ysk-overlay-btn:focus-visible {
+  outline: 2px solid #3ea6ff;
+  outline-offset: 3px;
+}
