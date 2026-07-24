@@ -14,6 +14,10 @@
   let lockedShortId = null;
   let overlayVisible = false;
   let listenersBound = false;
+  /** @type {number | null} */
+  let pauseKeepAlive = null;
+  /** @type {Function | null} */
+  let onVideoPlay = null;
 
   function t(key) {
     try {
@@ -56,6 +60,12 @@
 
     overlay.innerHTML = [
       '<div class="ysk-overlay-card">',
+      '  <div class="ysk-overlay-icon" aria-hidden="true">',
+      '    <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg" focusable="false">',
+      '      <circle cx="28" cy="28" r="24" fill="none" stroke="currentColor" stroke-width="4"/>',
+      '      <rect x="14" y="24" width="28" height="8" rx="2" fill="currentColor"/>',
+      "    </svg>",
+      "  </div>",
       '  <h1 id="ysk-overlay-title" class="ysk-overlay-title"></h1>',
       '  <p class="ysk-overlay-body"></p>',
       '  <button type="button" class="ysk-overlay-btn"></button>',
@@ -86,12 +96,59 @@
     return overlay;
   }
 
+  function pauseVisibleShort() {
+    document.querySelectorAll("video").forEach((v) => {
+      try {
+        v.pause();
+      } catch (_) {
+        /* ignore */
+      }
+    });
+  }
+
+  function startKeepPaused() {
+    stopKeepPaused();
+    pauseVisibleShort();
+
+    onVideoPlay = (e) => {
+      if (!overlayVisible) return;
+      const target = e.target;
+      if (!(target instanceof HTMLVideoElement)) return;
+      try {
+        target.pause();
+      } catch (_) {
+        /* ignore */
+      }
+    };
+    document.addEventListener("play", onVideoPlay, true);
+
+    pauseKeepAlive = setInterval(() => {
+      if (!overlayVisible) {
+        stopKeepPaused();
+        return;
+      }
+      pauseVisibleShort();
+    }, 400);
+  }
+
+  function stopKeepPaused() {
+    if (pauseKeepAlive !== null) {
+      clearInterval(pauseKeepAlive);
+      pauseKeepAlive = null;
+    }
+    if (onVideoPlay) {
+      document.removeEventListener("play", onVideoPlay, true);
+      onVideoPlay = null;
+    }
+  }
+
   function showOverlay() {
     if (overlayVisible) return;
     const overlay = ensureOverlay();
     overlay.classList.add("ysk-visible");
     overlayVisible = true;
     document.documentElement.classList.add("ysk-overlay-open");
+    startKeepPaused();
   }
 
   function hideOverlay() {
@@ -99,6 +156,7 @@
     if (overlay) overlay.classList.remove("ysk-visible");
     overlayVisible = false;
     document.documentElement.classList.remove("ysk-overlay-open");
+    stopKeepPaused();
   }
 
   function stopEvent(e) {

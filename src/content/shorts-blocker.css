@@ -43,6 +43,13 @@ html.ysk-active ytd-shorts #navigation-button-down {
 
 /* Full-screen block overlay */
 #ysk-block-overlay {
+  --ysk-bg: #0c0c0e;
+  --ysk-red: #e11d2e;
+  --ysk-red-dark: #b91422;
+  --ysk-red-soft: rgba(225, 29, 46, 0.35);
+  --ysk-text: #f1f1f1;
+  --ysk-muted: #cfcfcf;
+
   display: none;
   position: fixed;
   inset: 0;
@@ -51,15 +58,37 @@ html.ysk-active ytd-shorts #navigation-button-down {
   justify-content: center;
   padding: 24px;
   box-sizing: border-box;
-  background: rgba(8, 8, 10, 0.92);
+  background:
+    radial-gradient(ellipse at center, rgba(225, 29, 46, 0.12) 0%, transparent 55%),
+    linear-gradient(180deg, #141418 0%, var(--ysk-bg) 100%);
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #f1f1f1;
+  color: var(--ysk-text);
   -webkit-user-select: none;
   user-select: none;
 }
 
 #ysk-block-overlay.ysk-visible {
   display: flex;
+  animation: ysk-overlay-in 0.22s ease-out;
+}
+
+@keyframes ysk-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ysk-block-overlay.ysk-visible {
+    animation: none;
+  }
+
+  .ysk-overlay-card {
+    animation: none;
+  }
 }
 
 html.ysk-overlay-open,
@@ -71,6 +100,39 @@ html.ysk-overlay-open body {
   max-width: 420px;
   width: 100%;
   text-align: center;
+  padding: 28px 24px 26px;
+  border-radius: 16px;
+  border: 1px solid var(--ysk-red-soft);
+  background: rgba(18, 18, 22, 0.92);
+  box-shadow: 0 0 0 1px rgba(225, 29, 46, 0.08), 0 12px 40px rgba(0, 0, 0, 0.45);
+  animation: ysk-card-in 0.28s ease-out;
+}
+
+@keyframes ysk-card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.ysk-overlay-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  width: 56px;
+  height: 56px;
+  color: var(--ysk-red);
+}
+
+.ysk-overlay-icon svg {
+  width: 56px;
+  height: 56px;
+  display: block;
 }
 
 .ysk-overlay-title {
@@ -81,11 +143,21 @@ html.ysk-overlay-open body {
   color: #fff;
 }
 
+.ysk-overlay-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  background: var(--ysk-red);
+}
+
 .ysk-overlay-body {
   margin: 0 0 28px;
   font-size: 1rem;
   line-height: 1.45;
-  color: #cfcfcf;
+  color: var(--ysk-muted);
 }
 
 .ysk-overlay-btn {
@@ -96,15 +168,15 @@ html.ysk-overlay-open body {
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  color: #0f0f0f;
-  background: #fff;
+  color: #fff;
+  background: var(--ysk-red);
 }
 
 .ysk-overlay-btn:hover {
-  background: #e5e5e5;
+  background: var(--ysk-red-dark);
 }
 
 .ysk-overlay-btn:focus-visible {
-  outline: 2px solid #3ea6ff;
+  outline: 2px solid var(--ysk-red);
   outline-offset: 3px;
 }

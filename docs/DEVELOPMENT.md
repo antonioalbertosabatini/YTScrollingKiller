@@ -35,11 +35,12 @@ README.md
 ### Shorts player
 
 - [ ] Open a Short via URL `https://www.youtube.com/shorts/<id>` — video plays
-- [ ] Mouse wheel down/up → overlay appears (no next Short)
-- [ ] Arrow Down / Arrow Up → overlay
-- [ ] On a touch device or DevTools device mode, vertical swipe → overlay
+- [ ] Mouse wheel down/up → overlay appears (no next Short); visible Short pauses
+- [ ] Arrow Down / Arrow Up → overlay; video stays paused while overlay is open
+- [ ] On a touch device or DevTools device mode, vertical swipe → overlay; video pauses
 - [ ] Overlay button → lands on YouTube home
 - [ ] Next/previous Short UI controls are hidden or non-functional
+- [ ] While overlay is visible, YouTube does not resume the Short under the overlay
 
 ### Shelves
 

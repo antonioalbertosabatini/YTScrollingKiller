@@ -43,8 +43,10 @@ Leaving `/shorts/` clears the lock and hides the overlay.
 - Element id: `ysk-block-overlay`
 - Created once, labeled via `chrome.i18n` (`overlayTitle`, `overlayBody`, `overlayButton`)
 - Visible class: `ysk-visible`
+- On show: all page `<video>` elements are paused; a capture `play` listener plus a short interval keep them paused while the overlay is open
 - CTA always navigates with `location.assign('https://www.youtube.com/')`
 - No dismiss control other than the CTA (by product design)
+- Leaving `/shorts/` hides the overlay and clears the keep-paused listeners
 
 ## Shorts shelves
 
